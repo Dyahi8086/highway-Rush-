@@ -1,0 +1,1 @@
+This file keeps the dist folder in the repository.
