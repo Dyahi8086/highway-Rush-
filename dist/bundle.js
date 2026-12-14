@@ -5256,15 +5256,15 @@ var HighwaySystem = class {
   bollardPostGeo = new THREE3.BoxGeometry(0.12, 0.92, 0.08);
   reflectorGeo = new THREE3.BoxGeometry(0.1, 0.16, 0.18);
   // Stylized painterly countryside materials
-  trunkMat = new THREE3.MeshStandardMaterial({ color: 6045736, roughness: 0.92 });
-  pineDarkMat = new THREE3.MeshStandardMaterial({ color: 2379570, roughness: 0.84 });
-  pineMidMat = new THREE3.MeshStandardMaterial({ color: 3106876, roughness: 0.82 });
-  pineSnowMat = new THREE3.MeshStandardMaterial({ color: 14478327, roughness: 0.68 });
+  trunkMat = new THREE3.MeshStandardMaterial({ color: 6045736, roughness: 0.92, flatShading: true });
+  pineDarkMat = new THREE3.MeshStandardMaterial({ color: 2379570, roughness: 0.84, flatShading: true });
+  pineMidMat = new THREE3.MeshStandardMaterial({ color: 3106876, roughness: 0.82, flatShading: true });
+  pineSnowMat = new THREE3.MeshStandardMaterial({ color: 14478327, roughness: 0.68, flatShading: true });
   broadleafMats = [
-    new THREE3.MeshStandardMaterial({ color: 4554036, roughness: 0.84 }),
-    new THREE3.MeshStandardMaterial({ color: 6067260, roughness: 0.82 }),
-    new THREE3.MeshStandardMaterial({ color: 7775042, roughness: 0.8 }),
-    new THREE3.MeshStandardMaterial({ color: 10259256, roughness: 0.82 })
+    new THREE3.MeshStandardMaterial({ color: 4554036, roughness: 0.84, flatShading: true }),
+    new THREE3.MeshStandardMaterial({ color: 6067260, roughness: 0.82, flatShading: true }),
+    new THREE3.MeshStandardMaterial({ color: 7775042, roughness: 0.8, flatShading: true }),
+    new THREE3.MeshStandardMaterial({ color: 10259256, roughness: 0.82, flatShading: true })
     // Warm golden-hour autumn-tinged crown
   ];
   woodFenceMat = new THREE3.MeshStandardMaterial({ color: 8149562, roughness: 0.9 });
@@ -5435,7 +5435,8 @@ var HighwaySystem = class {
       emissive: 3880496,
       emissiveMap: stonePbr.map,
       emissiveIntensity: 0.06,
-      side: THREE3.DoubleSide
+      side: THREE3.DoubleSide,
+      flatShading: true
     });
     const roadRoughMap = createRoadRoughnessTexture();
     this.roadMat = new THREE3.MeshStandardMaterial({
@@ -5464,8 +5465,9 @@ var HighwaySystem = class {
     this.shoulderMat = new THREE3.MeshStandardMaterial({
       map: shoulderTex,
       color: 12367532,
-      roughness: 0.88,
-      metalness: 0.04
+      roughness: 0.9,
+      metalness: 0.02,
+      flatShading: true
     });
     const railTex = createGuardrailTexture();
     this.railMat = new THREE3.MeshStandardMaterial({
@@ -5484,7 +5486,8 @@ var HighwaySystem = class {
       color: 12896720,
       roughness: 0.86,
       metalness: 0.04,
-      side: THREE3.DoubleSide
+      side: THREE3.DoubleSide,
+      flatShading: true
     });
     const lampFadeCanvas = document.createElement("canvas");
     lampFadeCanvas.width = 32;
