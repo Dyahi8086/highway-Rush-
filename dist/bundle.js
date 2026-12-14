@@ -10014,6 +10014,8 @@ var HighwayRushGame = class {
   currentBiome = "desert";
   // Crash slow-motion & camera shake
   crashTimer = 0;
+  carDamage = 0;
+  collisionCooldown = 0;
   shakeAmp = 0;
   crashedCarVel = new THREE7.Vector3();
   crashedCarAngVel = new THREE7.Vector3();
@@ -10420,6 +10422,8 @@ var HighwayRushGame = class {
   }
   startRun() {
     this.screen = "playing";
+    this.carDamage = 0;
+    this.collisionCooldown = 0;
     this.ragdoll.clear();
     this.highway.reset();
     this.playerZ = 0;
@@ -10600,6 +10604,7 @@ var HighwayRushGame = class {
   }
   stepSimulation(dt) {
     if (this.paused) return;
+    this.collisionCooldown = Math.max(0, this.collisionCooldown - dt);
     if (this.screen === "title") {
       this.playerZ -= 32 * dt;
       this.titleOrbitAngle += dt * 0.35;
@@ -10952,9 +10957,20 @@ var HighwayRushGame = class {
     this.highway.updateAtmosphere(atm);
     this.traffic.setHeadlightLevel(effectiveHeadlightLevel);
     const hitVehicle = this.traffic.update(dt, worldX, this.playerZ, speedMs);
-    if (hitVehicle && this.playerGroundOffset < 1.65) {
-      this.triggerCrash();
-      return;
+    if (hitVehicle && this.playerGroundOffset < 1.65 && this.collisionCooldown <= 0) {
+      this.carDamage = Math.min(100, this.carDamage + 25);
+      this.collisionCooldown = 1.35;
+      this.speedKmh = Math.max(28, this.speedKmh * 0.68);
+      this.lateralVel += (Math.random() - 0.5) * 3.2;
+      this.shakeAmp = Math.max(this.shakeAmp, 0.42);
+      this.sound.playCrashImpact();
+      try { navigator.vibrate?.(35); } catch {}
+      if (this.carDamage >= 100) {
+        this.triggerCrash();
+        return;
+      }
+      this.hud.showPopup(`CAR DAMAGE ${this.carDamage}%`, "gold");
+      this.syncWindowState();
     }
     this.playerCar.updateVisuals({
       dt,
@@ -11145,6 +11161,7 @@ var HighwayRushGame = class {
       offRoad: this.offRoad,
       headlightsOn: Math.max(this.weatherSys.atmosphere.headlightLevel, this.inTunnel ? 1 : 0) > 0.05,
       nitroCharge: Number(this.nitroCharge.toFixed(3)),
+      carDamage: this.carDamage,
       selectedCarId: this.carConfig.id,
       paintHex: this.activePaintHex,
       wheelStyle: this.activeWheelStyle,
