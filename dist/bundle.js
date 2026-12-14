@@ -4247,13 +4247,13 @@ var PlayerCarRig = class {
 
 // src/road.ts
 import * as THREE3 from "three";
-var LANE_WIDTH = 3.5;
+var LANE_WIDTH = 4;
 var NUM_LANES = 2;
 var ROAD_WIDTH = LANE_WIDTH * NUM_LANES;
 var ROAD_HALF = ROAD_WIDTH * 0.5;
-var SHOULDER_WIDTH = 2.8;
+var SHOULDER_WIDTH = 4.6;
 var GUARDRAIL_OFFSET = ROAD_HALF + SHOULDER_WIDTH - 0.35;
-var LANE_CENTERS = [-1.75, 1.75];
+var LANE_CENTERS = [-2, 2];
 var SEGMENT_LEN = 20;
 var SEGMENT_SUBDIV = 8;
 var NUM_SEGMENTS = 26;
@@ -4277,13 +4277,15 @@ var TERRAIN_COL_OFFSETS = [
   258,
   295
 ];
-var BIOME_ORDER = ["forest", "forest", "forest", "forest"];
+var BIOME_ORDER = ["desert", "forest", "coastal", "city"];
 var BIOME_LABELS = {
-  forest: "Alpine Forest Roads"
+  desert: "Rolling Valley",
+  forest: "Alpine Pines",
+  coastal: "River Viaduct",
+  city: "Sunset Skyline"
 };
 function getRoadCenterX(z) {
-  // Scenic mountain switchbacks: tighter alternating bends instead of a wide motorway sweep.
-  return Math.sin(z * 0.018) * 34 + Math.sin(z * 0.008 + 0.9) * 23 - 19.5;
+  return Math.sin(z * 62e-4) * 34 + Math.sin(z * 24e-4 + 1.1) * 42 + Math.cos(z * 0.0128) * 10.5 - 10.5;
 }
 function getRoadSlopeX(z) {
   const eps = 0.25;
@@ -4318,7 +4320,14 @@ function getBiomeAtDistance(distanceMeters) {
   const idx = Math.floor(Math.max(0, distanceMeters) / BIOME_LENGTH) % BIOME_ORDER.length;
   return BIOME_ORDER[idx];
 }
-var TUNNEL_SPANS = [];
+var TUNNEL_SPANS = [
+  [18, 33],
+  // 360m .. 680m (Rolling Valley Tunnel)
+  [50, 65],
+  // 1000m .. 1320m (Alpine Mountain Tunnel)
+  [124, 139]
+  // 2480m .. 2800m (Sunset Skyline Expressway Tunnel)
+];
 var CYCLE_SEGMENTS = Math.round(BIOME_LENGTH * BIOME_ORDER.length / SEGMENT_LEN);
 var FIRST_TUNNEL_Z = -(TUNNEL_SPANS[0][0] * SEGMENT_LEN + 45);
 function getTunnelInfoForSegment(segIndex) {
