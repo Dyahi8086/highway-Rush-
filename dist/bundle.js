@@ -4376,7 +4376,7 @@ function getTerrainHeightOffset(worldX, worldZ, distFromShoulder, biome) {
   const m2 = Math.cos(worldX * 0.025 - worldZ * 0.019 + 2.1) * 0.5 + 0.5;
   const m3 = Math.sin(worldZ * 75e-4 + worldX * 8e-3) * 0.5 + 0.5;
   const ridgeWave = Math.pow(m1 * 0.55 + m2 * 0.3 + m3 * 0.15, 1.35);
-  const biomeRidgeScale = biome === "forest" ? 68 : biome === "desert" ? 48 : biome === "city" ? 28 : 38;
+  const biomeRidgeScale = biome === "forest" ? 80 : biome === "desert" ? 56 : biome === "city" ? 34 : 44;
   const biomeHillScale = biome === "city" ? 0.55 : biome === "forest" ? 1.15 : 1;
   return -0.04 + rollingHills * biomeHillScale + ridgeWave * biomeRidgeScale * ridgeEase;
 }
@@ -5726,14 +5726,16 @@ var HighwaySystem = class {
     this.terrainMat = new THREE3.MeshStandardMaterial({
       map: meadowTex,
       vertexColors: true,
-      roughness: 0.9,
-      metalness: 0.02
+      roughness: 0.94,
+      metalness: 0.01,
+      flatShading: true
     });
     this.terrainSnowMat = new THREE3.MeshStandardMaterial({
       map: meadowTex,
       color: 15003898,
-      roughness: 0.72,
-      metalness: 0.04
+      roughness: 0.78,
+      metalness: 0.02,
+      flatShading: true
     });
     for (let v = 0; v <= 3; v = v + 1) {
       const { map, emissiveMap } = createBuildingFacadeTextures(v);
