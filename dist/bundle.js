@@ -4248,12 +4248,12 @@ var PlayerCarRig = class {
 // src/road.ts
 import * as THREE3 from "three";
 var LANE_WIDTH = 4;
-var NUM_LANES = 5;
+var NUM_LANES = 2;
 var ROAD_WIDTH = LANE_WIDTH * NUM_LANES;
 var ROAD_HALF = ROAD_WIDTH * 0.5;
 var SHOULDER_WIDTH = 4.6;
 var GUARDRAIL_OFFSET = ROAD_HALF + SHOULDER_WIDTH - 0.35;
-var LANE_CENTERS = [-8, -4, 0, 4, 8];
+var LANE_CENTERS = [-2, 2];
 var SEGMENT_LEN = 20;
 var SEGMENT_SUBDIV = 8;
 var NUM_SEGMENTS = 26;
@@ -8568,22 +8568,8 @@ var TrafficManager = class {
   }
   spawnInitialTraffic(playerZ) {
     this.clear();
-    const presets = [
-      { zOff: -65, lane: 1, kind: "sedan" },
-      { zOff: -102, lane: 3, kind: "truck" },
-      { zOff: -135, lane: 0, kind: "sports" },
-      { zOff: -175, lane: 4, kind: "van" },
-      { zOff: -215, lane: 2, kind: "sedan" },
-      { zOff: -255, lane: 3, kind: "van" },
-      { zOff: -295, lane: 1, kind: "sports" },
-      { zOff: -335, lane: 4, kind: "truck" },
-      // Vehicles behind so both rearview and side mirrors show live traffic
-      { zOff: 28, lane: 3, kind: "sports" },
-      { zOff: 22, lane: 1, kind: "sedan" }
-    ];
-    for (const p of presets) {
-      this.spawnVehicle(playerZ + p.zOff, p.lane, p.kind);
-    }
+    // Free-drive mode: keep every road completely traffic-free.
+    this.clear();
   }
   buildVehicleByKind(kind, paintColor) {
     if (kind === "sports") return buildSportsCoupe(paintColor, false);
@@ -8808,7 +8794,7 @@ var TrafficManager = class {
     this.blinkClock += dt * 13.8;
     const blinkOn = Math.sin(this.blinkClock) > -0.1;
     this.spawnTimer -= dt;
-    if (this.spawnTimer <= 0 && this.vehicles.length < 22) {
+    if (false && this.spawnTimer <= 0 && this.vehicles.length < 22) {
       this.spawnTimer = 0.44 + Math.random() * 0.42;
       const lane = Math.floor(Math.random() * NUM_LANES);
       const spawnZ = playerZ - (240 + Math.random() * 160);
