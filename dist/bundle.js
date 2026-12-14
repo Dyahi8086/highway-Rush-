@@ -4248,12 +4248,12 @@ var PlayerCarRig = class {
 // src/road.ts
 import * as THREE3 from "three";
 var LANE_WIDTH = 4;
-var NUM_LANES = 2;
+var NUM_LANES = 5;
 var ROAD_WIDTH = LANE_WIDTH * NUM_LANES;
 var ROAD_HALF = ROAD_WIDTH * 0.5;
 var SHOULDER_WIDTH = 4.6;
 var GUARDRAIL_OFFSET = ROAD_HALF + SHOULDER_WIDTH - 0.35;
-var LANE_CENTERS = [-2, 2];
+var LANE_CENTERS = [-8, -4, 0, 4, 8];
 var SEGMENT_LEN = 20;
 var SEGMENT_SUBDIV = 8;
 var NUM_SEGMENTS = 26;
@@ -4376,7 +4376,7 @@ function getTerrainHeightOffset(worldX, worldZ, distFromShoulder, biome) {
   const m2 = Math.cos(worldX * 0.025 - worldZ * 0.019 + 2.1) * 0.5 + 0.5;
   const m3 = Math.sin(worldZ * 75e-4 + worldX * 8e-3) * 0.5 + 0.5;
   const ridgeWave = Math.pow(m1 * 0.55 + m2 * 0.3 + m3 * 0.15, 1.35);
-  const biomeRidgeScale = biome === "forest" ? 80 : biome === "desert" ? 56 : biome === "city" ? 34 : 44;
+  const biomeRidgeScale = biome === "forest" ? 68 : biome === "desert" ? 48 : biome === "city" ? 28 : 38;
   const biomeHillScale = biome === "city" ? 0.55 : biome === "forest" ? 1.15 : 1;
   return -0.04 + rollingHills * biomeHillScale + ridgeWave * biomeRidgeScale * ridgeEase;
 }
@@ -5256,15 +5256,15 @@ var HighwaySystem = class {
   bollardPostGeo = new THREE3.BoxGeometry(0.12, 0.92, 0.08);
   reflectorGeo = new THREE3.BoxGeometry(0.1, 0.16, 0.18);
   // Stylized painterly countryside materials
-  trunkMat = new THREE3.MeshStandardMaterial({ color: 6045736, roughness: 0.92, flatShading: true });
-  pineDarkMat = new THREE3.MeshStandardMaterial({ color: 2379570, roughness: 0.84, flatShading: true });
-  pineMidMat = new THREE3.MeshStandardMaterial({ color: 3106876, roughness: 0.82, flatShading: true });
-  pineSnowMat = new THREE3.MeshStandardMaterial({ color: 14478327, roughness: 0.68, flatShading: true });
+  trunkMat = new THREE3.MeshStandardMaterial({ color: 6045736, roughness: 0.92 });
+  pineDarkMat = new THREE3.MeshStandardMaterial({ color: 2379570, roughness: 0.84 });
+  pineMidMat = new THREE3.MeshStandardMaterial({ color: 3106876, roughness: 0.82 });
+  pineSnowMat = new THREE3.MeshStandardMaterial({ color: 14478327, roughness: 0.68 });
   broadleafMats = [
-    new THREE3.MeshStandardMaterial({ color: 4554036, roughness: 0.84, flatShading: true }),
-    new THREE3.MeshStandardMaterial({ color: 6067260, roughness: 0.82, flatShading: true }),
-    new THREE3.MeshStandardMaterial({ color: 7775042, roughness: 0.8, flatShading: true }),
-    new THREE3.MeshStandardMaterial({ color: 10259256, roughness: 0.82, flatShading: true })
+    new THREE3.MeshStandardMaterial({ color: 4554036, roughness: 0.84 }),
+    new THREE3.MeshStandardMaterial({ color: 6067260, roughness: 0.82 }),
+    new THREE3.MeshStandardMaterial({ color: 7775042, roughness: 0.8 }),
+    new THREE3.MeshStandardMaterial({ color: 10259256, roughness: 0.82 })
     // Warm golden-hour autumn-tinged crown
   ];
   woodFenceMat = new THREE3.MeshStandardMaterial({ color: 8149562, roughness: 0.9 });
@@ -5435,8 +5435,7 @@ var HighwaySystem = class {
       emissive: 3880496,
       emissiveMap: stonePbr.map,
       emissiveIntensity: 0.06,
-      side: THREE3.DoubleSide,
-      flatShading: true
+      side: THREE3.DoubleSide
     });
     const roadRoughMap = createRoadRoughnessTexture();
     this.roadMat = new THREE3.MeshStandardMaterial({
@@ -5465,9 +5464,8 @@ var HighwaySystem = class {
     this.shoulderMat = new THREE3.MeshStandardMaterial({
       map: shoulderTex,
       color: 12367532,
-      roughness: 0.9,
-      metalness: 0.02,
-      flatShading: true
+      roughness: 0.88,
+      metalness: 0.04
     });
     const railTex = createGuardrailTexture();
     this.railMat = new THREE3.MeshStandardMaterial({
@@ -5486,8 +5484,7 @@ var HighwaySystem = class {
       color: 12896720,
       roughness: 0.86,
       metalness: 0.04,
-      side: THREE3.DoubleSide,
-      flatShading: true
+      side: THREE3.DoubleSide
     });
     const lampFadeCanvas = document.createElement("canvas");
     lampFadeCanvas.width = 32;
@@ -5729,16 +5726,14 @@ var HighwaySystem = class {
     this.terrainMat = new THREE3.MeshStandardMaterial({
       map: meadowTex,
       vertexColors: true,
-      roughness: 0.94,
-      metalness: 0.01,
-      flatShading: true
+      roughness: 0.9,
+      metalness: 0.02
     });
     this.terrainSnowMat = new THREE3.MeshStandardMaterial({
       map: meadowTex,
       color: 15003898,
-      roughness: 0.78,
-      metalness: 0.02,
-      flatShading: true
+      roughness: 0.72,
+      metalness: 0.04
     });
     for (let v = 0; v <= 3; v = v + 1) {
       const { map, emissiveMap } = createBuildingFacadeTextures(v);
@@ -8568,8 +8563,22 @@ var TrafficManager = class {
   }
   spawnInitialTraffic(playerZ) {
     this.clear();
-    // Free-drive mode: keep every road completely traffic-free.
-    this.clear();
+    const presets = [
+      { zOff: -65, lane: 1, kind: "sedan" },
+      { zOff: -102, lane: 3, kind: "truck" },
+      { zOff: -135, lane: 0, kind: "sports" },
+      { zOff: -175, lane: 4, kind: "van" },
+      { zOff: -215, lane: 2, kind: "sedan" },
+      { zOff: -255, lane: 3, kind: "van" },
+      { zOff: -295, lane: 1, kind: "sports" },
+      { zOff: -335, lane: 4, kind: "truck" },
+      // Vehicles behind so both rearview and side mirrors show live traffic
+      { zOff: 28, lane: 3, kind: "sports" },
+      { zOff: 22, lane: 1, kind: "sedan" }
+    ];
+    for (const p of presets) {
+      this.spawnVehicle(playerZ + p.zOff, p.lane, p.kind);
+    }
   }
   buildVehicleByKind(kind, paintColor) {
     if (kind === "sports") return buildSportsCoupe(paintColor, false);
@@ -8794,7 +8803,7 @@ var TrafficManager = class {
     this.blinkClock += dt * 13.8;
     const blinkOn = Math.sin(this.blinkClock) > -0.1;
     this.spawnTimer -= dt;
-    if (false && this.spawnTimer <= 0 && this.vehicles.length < 22) {
+    if (this.spawnTimer <= 0 && this.vehicles.length < 22) {
       this.spawnTimer = 0.44 + Math.random() * 0.42;
       const lane = Math.floor(Math.random() * NUM_LANES);
       const spawnZ = playerZ - (240 + Math.random() * 160);
@@ -10000,8 +10009,6 @@ var HighwayRushGame = class {
   currentBiome = "desert";
   // Crash slow-motion & camera shake
   crashTimer = 0;
-  carDamage = 0;
-  collisionCooldown = 0;
   shakeAmp = 0;
   crashedCarVel = new THREE7.Vector3();
   crashedCarAngVel = new THREE7.Vector3();
@@ -10408,8 +10415,6 @@ var HighwayRushGame = class {
   }
   startRun() {
     this.screen = "playing";
-    this.carDamage = 0;
-    this.collisionCooldown = 0;
     this.ragdoll.clear();
     this.highway.reset();
     this.playerZ = 0;
@@ -10590,7 +10595,6 @@ var HighwayRushGame = class {
   }
   stepSimulation(dt) {
     if (this.paused) return;
-    this.collisionCooldown = Math.max(0, this.collisionCooldown - dt);
     if (this.screen === "title") {
       this.playerZ -= 32 * dt;
       this.titleOrbitAngle += dt * 0.35;
@@ -10943,20 +10947,9 @@ var HighwayRushGame = class {
     this.highway.updateAtmosphere(atm);
     this.traffic.setHeadlightLevel(effectiveHeadlightLevel);
     const hitVehicle = this.traffic.update(dt, worldX, this.playerZ, speedMs);
-    if (hitVehicle && this.playerGroundOffset < 1.65 && this.collisionCooldown <= 0) {
-      this.carDamage = Math.min(100, this.carDamage + 25);
-      this.collisionCooldown = 1.35;
-      this.speedKmh = Math.max(28, this.speedKmh * 0.68);
-      this.lateralVel += (Math.random() - 0.5) * 3.2;
-      this.shakeAmp = Math.max(this.shakeAmp, 0.42);
-      this.sound.playCrashImpact();
-      try { navigator.vibrate?.(35); } catch {}
-      if (this.carDamage >= 100) {
-        this.triggerCrash();
-        return;
-      }
-      this.hud.showPopup(`CAR DAMAGE ${this.carDamage}%`, "gold");
-      this.syncWindowState();
+    if (hitVehicle && this.playerGroundOffset < 1.65) {
+      this.triggerCrash();
+      return;
     }
     this.playerCar.updateVisuals({
       dt,
@@ -11147,7 +11140,6 @@ var HighwayRushGame = class {
       offRoad: this.offRoad,
       headlightsOn: Math.max(this.weatherSys.atmosphere.headlightLevel, this.inTunnel ? 1 : 0) > 0.05,
       nitroCharge: Number(this.nitroCharge.toFixed(3)),
-      carDamage: this.carDamage,
       selectedCarId: this.carConfig.id,
       paintHex: this.activePaintHex,
       wheelStyle: this.activeWheelStyle,
