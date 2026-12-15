@@ -5257,8 +5257,8 @@ var HighwaySystem = class {
   reflectorGeo = new THREE3.BoxGeometry(0.1, 0.16, 0.18);
   // Stylized painterly countryside materials
   trunkMat = new THREE3.MeshStandardMaterial({ color: 6045736, roughness: 0.92 });
-  pineDarkMat = new THREE3.MeshStandardMaterial({ color: 2379570, roughness: 0.84 });
-  pineMidMat = new THREE3.MeshStandardMaterial({ color: 3106876, roughness: 0.82 });
+  pineDarkMat = new THREE3.MeshStandardMaterial({ color: 0x176B3B, roughness: 0.84 });
+  pineMidMat = new THREE3.MeshStandardMaterial({ color: 0x2E9B50, roughness: 0.82 });
   pineSnowMat = new THREE3.MeshStandardMaterial({ color: 14478327, roughness: 0.68 });
   broadleafMats = [
     new THREE3.MeshStandardMaterial({ color: 4554036, roughness: 0.84 }),
@@ -5776,8 +5776,8 @@ var HighwaySystem = class {
     waterMesh.renderOrder = -2;
     this.riverGroup.add(waterMesh);
     const sandMat = new THREE3.MeshStandardMaterial({ color: 12759695, roughness: 0.92, metalness: 0.02 });
-    const headlandMat = new THREE3.MeshStandardMaterial({ color: 4549442, roughness: 0.9, metalness: 0.02 });
-    const ridgeMat = new THREE3.MeshStandardMaterial({ color: 5007458, roughness: 0.92, metalness: 0.02 });
+    const headlandMat = new THREE3.MeshStandardMaterial({ color: 0x68C653, roughness: 0.9, metalness: 0.02 });
+    const ridgeMat = new THREE3.MeshStandardMaterial({ color: 0x39834A, roughness: 0.92, metalness: 0.02 });
     for (const side of [-1, 1]) {
       const bank = new THREE3.Mesh(this.buildingGeo, sandMat);
       bank.scale.set(85, 5.5, 1380);
@@ -5960,10 +5960,10 @@ var HighwaySystem = class {
     const uv = geo.getAttribute("uv");
     const cols = TERRAIN_COLS + 1;
     const shoulderEdge = ROAD_HALF + SHOULDER_WIDTH;
-    const cVerge = new THREE3.Color(biome === "forest" ? 3894836 : biome === "city" ? 4746812 : 5670713);
-    const cMeadow = new THREE3.Color(biome === "forest" ? 3038770 : 7050302);
-    const cSunlit = new THREE3.Color(biome === "forest" ? 4749885 : 9480521);
-    const cRidge = new THREE3.Color(biome === "forest" ? 4809065 : 6453864);
+    const cVerge = new THREE3.Color(biome === "forest" ? 0x3FAD58 : biome === "city" ? 0x67B85A : 0x62C85B);
+    const cMeadow = new THREE3.Color(biome === "forest" ? 0x55C96A : 0x83E05C);
+    const cSunlit = new THREE3.Color(biome === "forest" ? 0x9AE878 : 0xC5F27A);
+    const cRidge = new THREE3.Color(biome === "forest" ? 0x286B45 : 0x4F9448);
     const cTmp = new THREE3.Color();
     for (let r = 0; r <= SEGMENT_SUBDIV; r++) {
       const t = r / SEGMENT_SUBDIV;
