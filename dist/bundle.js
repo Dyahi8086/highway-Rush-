@@ -4248,12 +4248,12 @@ var PlayerCarRig = class {
 // src/road.ts
 import * as THREE3 from "three";
 var LANE_WIDTH = 4;
-var NUM_LANES = 5;
+var NUM_LANES = 10;
 var ROAD_WIDTH = LANE_WIDTH * NUM_LANES;
 var ROAD_HALF = ROAD_WIDTH * 0.5;
 var SHOULDER_WIDTH = 4.6;
 var GUARDRAIL_OFFSET = ROAD_HALF + SHOULDER_WIDTH - 0.35;
-var LANE_CENTERS = [-8, -4, 0, 4, 8];
+var LANE_CENTERS = [-18, -14, -10, -6, -2, 2, 6, 10, 14, 18];
 var SEGMENT_LEN = 20;
 var SEGMENT_SUBDIV = 8;
 var NUM_SEGMENTS = 26;
