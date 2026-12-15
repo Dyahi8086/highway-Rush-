@@ -6210,6 +6210,9 @@ var HighwaySystem = class {
         }
       }
     }
+    if (segIndex > 0 && segIndex % 180 === 90) {
+      this.addTollPlaza(seg.propsGroup, cxMid, cyMid, zMid, yawMid);
+    }
     const tunnelInfo = getTunnelInfoForSegment(segIndex);
     if (tunnelInfo.inTunnel) {
       this.addTunnelSegment(seg, zStart, zEnd, cxMid, cyMid, zMid, yawMid, tunnelInfo);
@@ -7026,6 +7029,63 @@ var HighwaySystem = class {
     rampGroup.rotation.set(Math.atan(-slopeY), yaw, 0);
     this.root.add(rampGroup);
     this.ramps.push({ z, laneIndex, mesh: rampGroup, triggered: false });
+  }
+  addTollPlaza(parent, cx, cy, z, yaw) {
+    const plaza = new THREE3.Group();
+    plaza.position.set(cx, cy, z);
+    plaza.rotation.y = yaw;
+    const span = ROAD_HALF - 0.35;
+    const canopy = new THREE3.Mesh(this.buildingGeo, this.buildingRoofMat);
+    canopy.scale.set(ROAD_WIDTH + 1.2, 0.42, 9.2);
+    canopy.position.set(0, 6.45, 0);
+    plaza.add(canopy);
+    const fascia = new THREE3.Mesh(this.buildingGeo, this.darkPoleMat);
+    fascia.scale.set(ROAD_WIDTH + 1.5, 1.05, 0.42);
+    fascia.position.set(0, 5.75, 4.45);
+    plaza.add(fascia);
+    const sign = new THREE3.Mesh(this.buildingGeo, this.reflectorAmberMat);
+    sign.scale.set(8.5, 1.05, 0.18);
+    sign.position.set(0, 5.78, 4.72);
+    plaza.add(sign);
+    for (let i = 0; i <= NUM_LANES; i++) {
+      const x = -span + i * (span * 2 / NUM_LANES);
+      const post = new THREE3.Mesh(this.buildingGeo, this.steelMat);
+      post.scale.set(0.28, 6.1, 0.34);
+      post.position.set(x, 3.2, 0);
+      plaza.add(post);
+    }
+    for (let lane = 0; lane < NUM_LANES; lane++) {
+      const x = LANE_CENTERS[lane];
+      const booth = new THREE3.Mesh(this.buildingGeo, this.buildingConcreteMat);
+      booth.scale.set(1.55, 2.25, 1.8);
+      booth.position.set(x, 1.15, -1.2);
+      plaza.add(booth);
+      const boothGlass = new THREE3.Mesh(this.buildingGeo, this.cottageWindowMat);
+      boothGlass.scale.set(1.58, 0.72, 0.08);
+      boothGlass.position.set(x, 1.72, -0.26);
+      plaza.add(boothGlass);
+      const roof = new THREE3.Mesh(this.buildingGeo, this.steelMat);
+      roof.scale.set(2.7, 0.18, 2.45);
+      roof.position.set(x, 2.38, -1.2);
+      plaza.add(roof);
+      const barrierBase = new THREE3.Mesh(this.buildingGeo, this.darkPoleMat);
+      barrierBase.scale.set(0.38, 0.78, 0.38);
+      barrierBase.position.set(x - 1.12, 0.39, 2.45);
+      plaza.add(barrierBase);
+      const arm = new THREE3.Mesh(this.buildingGeo, this.reflectorRedMat);
+      arm.scale.set(2.2, 0.12, 0.16);
+      arm.position.set(x, 1.02, 2.45);
+      plaza.add(arm);
+      const lamp = new THREE3.Mesh(this.beaconSphereGeo, this.reflectorAmberMat);
+      lamp.scale.set(0.16, 0.16, 0.16);
+      lamp.position.set(x, 3.0, -1.2);
+      plaza.add(lamp);
+    }
+    const approach = new THREE3.Mesh(this.buildingGeo, this.bollardWhiteMat);
+    approach.scale.set(ROAD_WIDTH, 0.035, 0.12);
+    approach.position.set(0, 0.035, 7.2);
+    plaza.add(approach);
+    parent.add(plaza);
   }
   addGantry(parent, cx, cy, z, yaw, biome) {
     const g = new THREE3.Group();
