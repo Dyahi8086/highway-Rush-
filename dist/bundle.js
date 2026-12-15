@@ -5256,13 +5256,13 @@ var HighwaySystem = class {
   bollardPostGeo = new THREE3.BoxGeometry(0.12, 0.92, 0.08);
   reflectorGeo = new THREE3.BoxGeometry(0.1, 0.16, 0.18);
   // Stylized painterly countryside materials
-  trunkMat = new THREE3.MeshStandardMaterial({ color: 6045736, roughness: 0.92 });
+  trunkMat = new THREE3.MeshStandardMaterial({ color: 0x8A5835, roughness: 0.92 });
   pineDarkMat = new THREE3.MeshStandardMaterial({ color: 0x176B3B, roughness: 0.84 });
   pineMidMat = new THREE3.MeshStandardMaterial({ color: 0x2E9B50, roughness: 0.82 });
   pineSnowMat = new THREE3.MeshStandardMaterial({ color: 14478327, roughness: 0.68 });
   broadleafMats = [
-    new THREE3.MeshStandardMaterial({ color: 4554036, roughness: 0.84 }),
-    new THREE3.MeshStandardMaterial({ color: 6067260, roughness: 0.82 }),
+    new THREE3.MeshStandardMaterial({ color: 0x2F9E50, roughness: 0.84 }),
+    new THREE3.MeshStandardMaterial({ color: 0x55C85B, roughness: 0.82 }),
     new THREE3.MeshStandardMaterial({ color: 7775042, roughness: 0.8 }),
     new THREE3.MeshStandardMaterial({ color: 10259256, roughness: 0.82 })
     // Warm golden-hour autumn-tinged crown
@@ -6436,7 +6436,9 @@ var HighwaySystem = class {
         [0, 0, 0, 1.15],
         [-2.8, -0.2, 1.6, 0.92],
         [2.6, -0.1, -1.8, 0.98],
-        [0.6, -0.3, 2.9, 0.82]
+        [0.6, -0.3, 2.9, 0.82],
+        [-4.4, -0.35, -2.8, 0.72],
+        [4.2, -0.3, 2.1, 0.76]
       ];
       for (let i = 0; i < offsets.length; i++) {
         const [ox, oy, oz, sc] = offsets[i];
@@ -6456,7 +6458,9 @@ var HighwaySystem = class {
         [0, 3, 0, 1.75],
         [-2.6, 2.4, 1.4, 1.38],
         [2.5, 2.5, -1.5, 1.44],
-        [0.4, 2.2, 2.6, 1.25]
+        [0.4, 2.2, 2.6, 1.25],
+        [-3.8, 2.0, -2.4, 1.05],
+        [3.7, 2.1, 2.3, 1.08]
       ];
       for (let i = 0; i < blobs.length; i++) {
         const [ox, oy, oz, sc] = blobs[i];
