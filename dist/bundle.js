@@ -9017,12 +9017,12 @@ var PRESETS = {
     fogColor: 13952501,
     fogDensity: 18e-4,
     ambientColor: 14412542,
-    ambientIntensity: 0.44,
+    ambientIntensity: 0.48,
     hemiSky: 13362431,
     hemiGround: 6055538,
-    hemiIntensity: 1.18,
+    hemiIntensity: 1.25,
     dirColor: 16773330,
-    dirIntensity: 2.85,
+    dirIntensity: 3.0,
     wetness: 0,
     rainIntensity: 0,
     headlightLevel: 0,
@@ -10046,7 +10046,7 @@ var HighwayRushGame = class {
     this.renderer.toneMapping = THREE7.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = this.graphicsQuality === "ultra4k" ? 1.15 : 1.12;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE7.PCFShadowMap;
+    this.renderer.shadowMap.type = THREE7.PCFSoftShadowMap;
     this.scene = new THREE7.Scene();
     try {
       this.envMap = createOutdoorEnvMap(this.renderer);
@@ -10056,20 +10056,20 @@ var HighwayRushGame = class {
       console.warn("[HighwayRush] Failed to generate outdoor environment map:", err);
     }
     this.camera = new THREE7.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.2, 2e3);
-    this.ambientLight = new THREE7.AmbientLight(14412542, 0.44);
+    this.ambientLight = new THREE7.AmbientLight(14412542, 0.48);
     this.scene.add(this.ambientLight);
-    this.hemiLight = new THREE7.HemisphereLight(13362431, 6055538, 1.18);
+    this.hemiLight = new THREE7.HemisphereLight(13362431, 6055538, 1.25);
     this.scene.add(this.hemiLight);
     const isUltra = this.graphicsQuality === "ultra4k";
     const shadowSize = isUltra ? 2048 : 1024;
-    this.dirLight = new THREE7.DirectionalLight(16773330, 2.85);
+    this.dirLight = new THREE7.DirectionalLight(16773330, 3.0);
     this.dirLight.position.set(28, 68, 12);
     this.dirLight.castShadow = true;
     this.dirLight.shadow.mapSize.set(shadowSize, shadowSize);
     this.dirLight.shadow.bias = isUltra ? -35e-5 : -5e-4;
     this.dirLight.shadow.normalBias = isUltra ? 0.03 : 0.04;
     this.dirLight.shadow.radius = isUltra ? 2.2 : 3;
-    this.dirLight.shadow.intensity = 0.72;
+    this.dirLight.shadow.intensity = 0.78;
     this.dirLight.shadow.camera.near = 10;
     this.dirLight.shadow.camera.far = 180;
     const d = 42;
@@ -10079,7 +10079,7 @@ var HighwayRushGame = class {
     this.dirLight.shadow.camera.bottom = -d;
     this.scene.add(this.dirLight);
     this.scene.add(this.dirLight.target);
-    this.rimLight = new THREE7.DirectionalLight(16757844, 1.35);
+    this.rimLight = new THREE7.DirectionalLight(16757844, 1.48);
     this.rimLight.position.set(-38, 28, 32);
     this.scene.add(this.rimLight);
     this.scene.add(this.rimLight.target);
@@ -10239,7 +10239,7 @@ var HighwayRushGame = class {
     this.renderer.toneMapping = THREE7.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = this.graphicsQuality === "ultra4k" ? 1.15 : 1.12;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE7.PCFShadowMap;
+    this.renderer.shadowMap.type = THREE7.PCFSoftShadowMap;
     this.renderer.shadowMap.needsUpdate = true;
     this.renderer.resetState();
     try {
