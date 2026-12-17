@@ -5091,15 +5091,17 @@ function createRuffledPineTierGeometry(radius, height) {
   return geo;
 }
 function createLeafClusterGeometry(radius) {
-  const geo = new THREE3.IcosahedronGeometry(radius, 2);
+  // Rounded, hand-painted anime foliage silhouette: broad soft lobes instead of noisy rock-like facets.
+  const geo = new THREE3.SphereGeometry(radius, 10, 7);
   const pos = geo.getAttribute("position");
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i);
     const z = pos.getZ(i);
-    const n = Math.sin(x * 2.7 + y * 1.9) * 0.11 + Math.cos(z * 2.5 - x * 2.1) * 0.09;
-    const s = 1 + n;
-    pos.setXYZ(i, x * s, y * s * 0.88, z * s);
+    const lobes = Math.sin(x * 2.1 + z * 1.4) * 0.045 +
+      Math.cos(z * 2.4 - y * 1.2) * 0.035;
+    const scale = 1 + lobes;
+    pos.setXYZ(i, x * scale, y * scale * 0.82, z * scale);
   }
   geo.computeVertexNormals();
   return geo;
