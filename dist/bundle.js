@@ -5258,28 +5258,28 @@ var HighwaySystem = class {
   bollardPostGeo = new THREE3.BoxGeometry(0.12, 0.92, 0.08);
   reflectorGeo = new THREE3.BoxGeometry(0.1, 0.16, 0.18);
   // Stylized painterly countryside materials
-  trunkMat = new THREE3.MeshStandardMaterial({ color: 0x8A5835, roughness: 0.92 });
-  pineDarkMat = new THREE3.MeshStandardMaterial({ color: 0x176B3B, roughness: 0.84 });
-  pineMidMat = new THREE3.MeshStandardMaterial({ color: 0x2E9B50, roughness: 0.82 });
-  pineSnowMat = new THREE3.MeshStandardMaterial({ color: 14478327, roughness: 0.68 });
+  trunkMat = new THREE3.MeshToonMaterial({ color: 0x9B6748 });
+  pineDarkMat = new THREE3.MeshToonMaterial({ color: 0x174F45 });
+  pineMidMat = new THREE3.MeshToonMaterial({ color: 0x39A86A });
+  pineSnowMat = new THREE3.MeshToonMaterial({ color: 0xF3F4F0 });
   broadleafMats = [
-    new THREE3.MeshStandardMaterial({ color: 0x2F9E50, roughness: 0.84 }),
-    new THREE3.MeshStandardMaterial({ color: 0x55C85B, roughness: 0.82 }),
-    new THREE3.MeshStandardMaterial({ color: 7775042, roughness: 0.8 }),
-    new THREE3.MeshStandardMaterial({ color: 10259256, roughness: 0.82 })
+    new THREE3.MeshToonMaterial({ color: 0x238B55 }),
+    new THREE3.MeshToonMaterial({ color: 0x65C96B }),
+    new THREE3.MeshToonMaterial({ color: 0xA5B94F }),
+    new THREE3.MeshToonMaterial({ color: 0xD7A65D })
     // Warm golden-hour autumn-tinged crown
   ];
   woodFenceMat = new THREE3.MeshStandardMaterial({ color: 8149562, roughness: 0.9 });
   stoneMat;
   cottageStuccoMats = [
-    new THREE3.MeshStandardMaterial({ color: 15787218, roughness: 0.86 }),
-    new THREE3.MeshStandardMaterial({ color: 15257512, roughness: 0.86 }),
-    new THREE3.MeshStandardMaterial({ color: 15391952, roughness: 0.86 })
+    new THREE3.MeshToonMaterial({ color: 0xF1D6A8 }),
+    new THREE3.MeshToonMaterial({ color: 0xE8BFA0 }),
+    new THREE3.MeshToonMaterial({ color: 0xD8E0CF })
   ];
   terracottaRoofMats = [
-    new THREE3.MeshStandardMaterial({ color: 11881266, roughness: 0.78 }),
-    new THREE3.MeshStandardMaterial({ color: 10370858, roughness: 0.8 }),
-    new THREE3.MeshStandardMaterial({ color: 5786694, roughness: 0.82 })
+    new THREE3.MeshToonMaterial({ color: 0xB85D4A }),
+    new THREE3.MeshToonMaterial({ color: 0x6B718E }),
+    new THREE3.MeshToonMaterial({ color: 0x46546B })
     // Slate village roof
   ];
   cottageWindowMat = new THREE3.MeshStandardMaterial({
@@ -5736,13 +5736,13 @@ var HighwaySystem = class {
     this.skidMesh.renderOrder = 2;
     this.root.add(this.skidMesh);
     const meadowTex = createMeadowDetailTexture();
-    this.terrainMat = new THREE3.MeshStandardMaterial({
+    this.terrainMat = new THREE3.MeshToonMaterial({
       map: meadowTex,
       vertexColors: true,
       roughness: 0.9,
       metalness: 0.02
     });
-    this.terrainSnowMat = new THREE3.MeshStandardMaterial({
+    this.terrainSnowMat = new THREE3.MeshToonMaterial({
       map: meadowTex,
       color: 15003898,
       roughness: 0.72,
@@ -5788,9 +5788,9 @@ var HighwaySystem = class {
     const waterMesh = new THREE3.Mesh(waterGeo, waterMat);
     waterMesh.renderOrder = -2;
     this.riverGroup.add(waterMesh);
-    const sandMat = new THREE3.MeshStandardMaterial({ color: 12759695, roughness: 0.92, metalness: 0.02 });
-    const headlandMat = new THREE3.MeshStandardMaterial({ color: 0x68C653, roughness: 0.9, metalness: 0.02 });
-    const ridgeMat = new THREE3.MeshStandardMaterial({ color: 0x39834A, roughness: 0.92, metalness: 0.02 });
+    const sandMat = new THREE3.MeshToonMaterial({ color: 0xD9B98A });
+    const headlandMat = new THREE3.MeshToonMaterial({ color: 0x78D66B });
+    const ridgeMat = new THREE3.MeshToonMaterial({ color: 0x367C59 });
     for (const side of [-1, 1]) {
       const bank = new THREE3.Mesh(this.buildingGeo, sandMat);
       bank.scale.set(85, 5.5, 1380);
