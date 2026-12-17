@@ -4386,111 +4386,113 @@ function createLaneOverlayTexture(asphaltImg) {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#333944";
+
+  // Hand-painted anime asphalt base: cool blue-violet charcoal, not photo-real black.
+  const base = ctx.createLinearGradient(0, 0, size, 0);
+  base.addColorStop(0, "#303b50");
+  base.addColorStop(0.18, "#414d62");
+  base.addColorStop(0.5, "#566176");
+  base.addColorStop(0.82, "#414d62");
+  base.addColorStop(1, "#303b50");
+  ctx.fillStyle = base;
   ctx.fillRect(0, 0, size, size);
+
+  // Keep only a faint trace of the source asphalt so the surface remains stylized.
   if (asphaltImg) {
-    ctx.globalAlpha = 0.42;
+    ctx.globalAlpha = 0.10;
     ctx.drawImage(asphaltImg, 0, 0, size, size);
     ctx.globalAlpha = 1;
   }
+
   let seed = 1337;
   const rand = () => {
     seed = seed * 16807 % 2147483647;
     return (seed - 1) / 2147483646;
   };
-  for (let p = 0; p < 34; p++) {
+
+  // Broad soft painted variation and visible but restrained brush-like streaks.
+  for (let p = 0; p < 44; p++) {
     const px = rand() * size;
     const py = rand() * size;
-    const pr = 90 + rand() * 190;
-    const dark = rand() > 0.45;
-    const pg = ctx.createRadialGradient(px, py, 10, px, py, pr);
-    pg.addColorStop(0, dark ? "rgba(18, 22, 28, 0.16)" : "rgba(88, 96, 108, 0.12)");
-    pg.addColorStop(1, "rgba(30, 34, 42, 0.0)");
+    const pr = 100 + rand() * 260;
+    const light = rand() > 0.46;
+    const pg = ctx.createRadialGradient(px, py, 8, px, py, pr);
+    pg.addColorStop(0, light ? "rgba(174, 194, 220, 0.13)" : "rgba(20, 30, 48, 0.16)");
+    pg.addColorStop(1, "rgba(35, 45, 64, 0)");
     ctx.fillStyle = pg;
     ctx.fillRect(px - pr, py - pr, pr * 2, pr * 2);
   }
-  for (let i = 0; i < 56e3; i++) {
+  for (let i = 0; i < 1250; i++) {
     const x = rand() * size;
     const y = rand() * size;
-    const bright = rand() > 0.48;
-    const lum = bright ? 82 + Math.floor(rand() * 48) : 18 + Math.floor(rand() * 20);
-    ctx.fillStyle = `rgba(${lum}, ${lum + 2}, ${lum + 5}, ${bright ? 0.24 : 0.22})`;
-    const s = rand() > 0.84 ? 3 : 2;
-    ctx.fillRect(x, y, s, s);
+    const w = 18 + rand() * 110;
+    ctx.strokeStyle = rand() > 0.5 ? "rgba(190, 207, 230, 0.045)" : "rgba(13, 23, 42, 0.07)";
+    ctx.lineWidth = 2 + rand() * 5;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + w, y + (rand() - 0.5) * 5);
+    ctx.stroke();
   }
+
   const laneW = size / NUM_LANES;
+  // Soft darker wheel paths add illustrated depth without photoreal noise.
   for (let l = 0; l < NUM_LANES; l++) {
     const lx = (l + 0.5) * laneW;
-    const gradL = ctx.createLinearGradient(lx - 130, 0, lx + 130, 0);
-    gradL.addColorStop(0, "rgba(12, 15, 20, 0.0)");
-    gradL.addColorStop(0.24, "rgba(12, 15, 20, 0.34)");
-    gradL.addColorStop(0.32, "rgba(20, 24, 30, 0.22)");
-    gradL.addColorStop(0.5, "rgba(54, 60, 70, 0.06)");
-    gradL.addColorStop(0.68, "rgba(20, 24, 30, 0.22)");
-    gradL.addColorStop(0.76, "rgba(12, 15, 20, 0.34)");
-    gradL.addColorStop(1, "rgba(12, 15, 20, 0.0)");
+    const gradL = ctx.createLinearGradient(lx - 150, 0, lx + 150, 0);
+    gradL.addColorStop(0, "rgba(12, 20, 36, 0)");
+    gradL.addColorStop(0.28, "rgba(18, 29, 48, 0.20)");
+    gradL.addColorStop(0.5, "rgba(195, 211, 235, 0.035)");
+    gradL.addColorStop(0.72, "rgba(18, 29, 48, 0.20)");
+    gradL.addColorStop(1, "rgba(12, 20, 36, 0)");
     ctx.fillStyle = gradL;
-    ctx.fillRect(lx - 132, 0, 264, size);
+    ctx.fillRect(lx - 152, 0, 304, size);
   }
-  ctx.strokeStyle = "rgba(10, 12, 16, 0.58)";
-  ctx.lineWidth = 4;
+
+  // Lane separators: crisp warm-white anime road paint with a subtle blue shadow.
   for (let d = 1; d < NUM_LANES; d++) {
     const sx = d * laneW;
+    ctx.strokeStyle = "rgba(13, 24, 42, 0.45)";
+    ctx.lineWidth = 12;
+    ctx.beginPath();
+    ctx.moveTo(sx, 0);
+    ctx.lineTo(sx, size);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(241, 247, 255, 0.92)";
+    ctx.lineWidth = 7;
     ctx.beginPath();
     ctx.moveTo(sx, 0);
     ctx.lineTo(sx, size);
     ctx.stroke();
   }
-  ctx.strokeStyle = "rgba(12, 14, 18, 0.62)";
-  ctx.lineWidth = 3.2;
-  ctx.lineCap = "round";
-  for (let sIdx = 0; sIdx < 7; sIdx++) {
-    const baseY = sIdx / 7 * size + 80;
-    const startX = rand() * (size * 0.65) + 120;
-    const lenX = 160 + rand() * 340;
-    ctx.beginPath();
-    ctx.moveTo(startX, baseY);
-    let cy = baseY;
-    for (let step = 1; step <= 8; step++) {
-      cy += (rand() - 0.5) * 18;
-      ctx.lineTo(startX + lenX * step / 8, cy);
-    }
-    ctx.stroke();
-  }
-  ctx.fillStyle = "#f8c332";
-  ctx.fillRect(36, 0, 28, size);
-  ctx.fillRect(size - 64, 0, 28, size);
-  ctx.fillStyle = "rgba(255, 245, 200, 0.35)";
-  ctx.fillRect(42, 0, 16, size);
-  ctx.fillRect(size - 58, 0, 16, size);
-  for (let y = 76; y < size; y += 512) {
-    for (const ex of [50, size - 50]) {
-      ctx.fillStyle = "#1b212a";
-      ctx.fillRect(ex - 8, y + 374, 16, 22);
-      ctx.fillStyle = "#ffd166";
-      ctx.fillRect(ex - 5, y + 378, 10, 14);
-    }
+
+  // Bright golden road-edge lines with soft painted highlights.
+  ctx.fillStyle = "#f7c95b";
+  ctx.fillRect(30, 0, 34, size);
+  ctx.fillRect(size - 64, 0, 34, size);
+  ctx.fillStyle = "rgba(255, 246, 208, 0.72)";
+  ctx.fillRect(37, 0, 9, size);
+  ctx.fillRect(size - 46, 0, 9, size);
+
+  // Dashed lane markings, with gentle painted shadow for a graphic-novel finish.
+  for (let y = 0; y < size; y += 512) {
     for (let d = 1; d < NUM_LANES; d++) {
       const dx = Math.round(d * laneW);
-      ctx.fillStyle = "rgba(220, 228, 240, 0.45)";
-      ctx.fillRect(dx - 13, y - 2, 26, 272);
-      ctx.fillStyle = "rgba(250, 252, 255, 0.97)";
-      ctx.fillRect(dx - 11, y, 22, 268);
-      ctx.fillStyle = "#1c232d";
-      ctx.fillRect(dx - 10, y + 374, 20, 26);
-      ctx.fillStyle = "#bae6fd";
-      ctx.fillRect(dx - 7, y + 378, 14, 18);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(dx - 4, y + 381, 8, 12);
+      ctx.fillStyle = "rgba(13, 24, 42, 0.32)";
+      ctx.fillRect(dx - 15, y + 3, 30, 270);
+      ctx.fillStyle = "#fff6dc";
+      ctx.fillRect(dx - 10, y, 20, 264);
     }
   }
-  for (let w = 0; w < 5200; w++) {
-    const linePick = Math.floor(rand() * (NUM_LANES + 1));
-    const px = linePick === 0 ? 36 + rand() * 28 : linePick === NUM_LANES ? size - 64 + rand() * 28 : Math.round(linePick * laneW) - 11 + rand() * 22;
-    const py = rand() * size;
-    ctx.fillStyle = "rgba(42, 47, 56, 0.30)";
-    ctx.fillRect(px, py, 2.5, 2.5);
+
+  // Small, controlled painted aggregate flecks; avoid the dense photographic grain.
+  for (let i = 0; i < 1800; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    ctx.fillStyle = rand() > 0.5 ? "rgba(211, 224, 245, 0.10)" : "rgba(12, 22, 38, 0.10)";
+    const dot = 1 + rand() * 2;
+    ctx.fillRect(x, y, dot, dot);
   }
+
   const tex = new THREE3.CanvasTexture(canvas);
   tex.colorSpace = THREE3.SRGBColorSpace;
   tex.wrapS = THREE3.ClampToEdgeWrapping;
