@@ -5258,28 +5258,28 @@ var HighwaySystem = class {
   bollardPostGeo = new THREE3.BoxGeometry(0.12, 0.92, 0.08);
   reflectorGeo = new THREE3.BoxGeometry(0.1, 0.16, 0.18);
   // Stylized painterly countryside materials
-  trunkMat = new THREE3.MeshToonMaterial({ color: 0x9B6748 });
-  pineDarkMat = new THREE3.MeshToonMaterial({ color: 0x174F45 });
-  pineMidMat = new THREE3.MeshToonMaterial({ color: 0x39A86A });
-  pineSnowMat = new THREE3.MeshToonMaterial({ color: 0xF3F4F0 });
+  trunkMat = new THREE3.MeshToonMaterial({ color: 0xA96B45, flatShading: true });
+  pineDarkMat = new THREE3.MeshToonMaterial({ color: 0x145B4B, flatShading: true });
+  pineMidMat = new THREE3.MeshToonMaterial({ color: 0x42C978, flatShading: true });
+  pineSnowMat = new THREE3.MeshToonMaterial({ color: 0xFFF7E8, flatShading: true });
   broadleafMats = [
-    new THREE3.MeshToonMaterial({ color: 0x238B55 }),
-    new THREE3.MeshToonMaterial({ color: 0x65C96B }),
-    new THREE3.MeshToonMaterial({ color: 0xA5B94F }),
-    new THREE3.MeshToonMaterial({ color: 0xD7A65D })
+    new THREE3.MeshToonMaterial({ color: 0x188C52, flatShading: true }),
+    new THREE3.MeshToonMaterial({ color: 0x7CE36B, flatShading: true }),
+    new THREE3.MeshToonMaterial({ color: 0xB6D653, flatShading: true }),
+    new THREE3.MeshToonMaterial({ color: 0xF0B85C, flatShading: true })
     // Warm golden-hour autumn-tinged crown
   ];
   woodFenceMat = new THREE3.MeshStandardMaterial({ color: 8149562, roughness: 0.9 });
   stoneMat;
   cottageStuccoMats = [
-    new THREE3.MeshToonMaterial({ color: 0xF1D6A8 }),
-    new THREE3.MeshToonMaterial({ color: 0xE8BFA0 }),
-    new THREE3.MeshToonMaterial({ color: 0xD8E0CF })
+    new THREE3.MeshToonMaterial({ color: 0xFFE0AD, flatShading: true }),
+    new THREE3.MeshToonMaterial({ color: 0xF5B99A, flatShading: true }),
+    new THREE3.MeshToonMaterial({ color: 0xD9EBCB, flatShading: true })
   ];
   terracottaRoofMats = [
-    new THREE3.MeshToonMaterial({ color: 0xB85D4A }),
-    new THREE3.MeshToonMaterial({ color: 0x6B718E }),
-    new THREE3.MeshToonMaterial({ color: 0x46546B })
+    new THREE3.MeshToonMaterial({ color: 0xD96855, flatShading: true }),
+    new THREE3.MeshToonMaterial({ color: 0x697DAA, flatShading: true }),
+    new THREE3.MeshToonMaterial({ color: 0x465A78, flatShading: true })
     // Slate village roof
   ];
   cottageWindowMat = new THREE3.MeshStandardMaterial({
@@ -5788,9 +5788,9 @@ var HighwaySystem = class {
     const waterMesh = new THREE3.Mesh(waterGeo, waterMat);
     waterMesh.renderOrder = -2;
     this.riverGroup.add(waterMesh);
-    const sandMat = new THREE3.MeshToonMaterial({ color: 0xD9B98A });
-    const headlandMat = new THREE3.MeshToonMaterial({ color: 0x78D66B });
-    const ridgeMat = new THREE3.MeshToonMaterial({ color: 0x367C59 });
+    const sandMat = new THREE3.MeshToonMaterial({ color: 0xF1C98F, flatShading: true });
+    const headlandMat = new THREE3.MeshToonMaterial({ color: 0x8CEB76, flatShading: true });
+    const ridgeMat = new THREE3.MeshToonMaterial({ color: 0x347F67, flatShading: true });
     for (const side of [-1, 1]) {
       const bank = new THREE3.Mesh(this.buildingGeo, sandMat);
       bank.scale.set(85, 5.5, 1380);
