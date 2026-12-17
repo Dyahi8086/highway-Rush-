@@ -5437,14 +5437,25 @@ var HighwaySystem = class {
       emissiveIntensity: 0.06,
       side: THREE3.DoubleSide
     });
-    const roadRoughMap = createRoadRoughnessTexture();
-    this.roadMat = new THREE3.MeshStandardMaterial({
+    // Anime road shading: three clean toon-light bands while retaining the existing asphalt and lane texture.
+    const roadToonGradientCanvas = document.createElement("canvas");
+    roadToonGradientCanvas.width = 3;
+    roadToonGradientCanvas.height = 1;
+    const roadToonGradientCtx = roadToonGradientCanvas.getContext("2d");
+    roadToonGradientCtx.fillStyle = "#555555";
+    roadToonGradientCtx.fillRect(0, 0, 1, 1);
+    roadToonGradientCtx.fillStyle = "#aaaaaa";
+    roadToonGradientCtx.fillRect(1, 0, 1, 1);
+    roadToonGradientCtx.fillStyle = "#ffffff";
+    roadToonGradientCtx.fillRect(2, 0, 1, 1);
+    const roadToonGradient = new THREE3.CanvasTexture(roadToonGradientCanvas);
+    roadToonGradient.minFilter = THREE3.NearestFilter;
+    roadToonGradient.magFilter = THREE3.NearestFilter;
+    roadToonGradient.generateMipmaps = false;
+    this.roadMat = new THREE3.MeshToonMaterial({
       color: 16777215,
-      roughness: 0.78,
-      metalness: 0.12,
       map: createLaneOverlayTexture(null),
-      roughnessMap: roadRoughMap,
-      envMapIntensity: 1.38
+      gradientMap: roadToonGradient
     });
     const asphaltImg = new Image();
     asphaltImg.onload = () => {
