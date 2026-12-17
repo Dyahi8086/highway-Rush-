@@ -4389,17 +4389,17 @@ function createLaneOverlayTexture(asphaltImg) {
 
   // Hand-painted anime asphalt base: cool blue-violet charcoal, not photo-real black.
   const base = ctx.createLinearGradient(0, 0, size, 0);
-  base.addColorStop(0, "#303b50");
-  base.addColorStop(0.18, "#414d62");
-  base.addColorStop(0.5, "#566176");
-  base.addColorStop(0.82, "#414d62");
-  base.addColorStop(1, "#303b50");
+  base.addColorStop(0, "#182334");
+  base.addColorStop(0.18, "#202d40");
+  base.addColorStop(0.5, "#2b3a50");
+  base.addColorStop(0.82, "#202d40");
+  base.addColorStop(1, "#182334");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, size, size);
 
   // Keep only a faint trace of the source asphalt so the surface remains stylized.
   if (asphaltImg) {
-    ctx.globalAlpha = 0.10;
+    ctx.globalAlpha = 0.035;
     ctx.drawImage(asphaltImg, 0, 0, size, size);
     ctx.globalAlpha = 1;
   }
@@ -4417,7 +4417,7 @@ function createLaneOverlayTexture(asphaltImg) {
     const pr = 100 + rand() * 260;
     const light = rand() > 0.46;
     const pg = ctx.createRadialGradient(px, py, 8, px, py, pr);
-    pg.addColorStop(0, light ? "rgba(174, 194, 220, 0.13)" : "rgba(20, 30, 48, 0.16)");
+    pg.addColorStop(0, light ? "rgba(120, 151, 190, 0.055)" : "rgba(5, 12, 25, 0.20)");
     pg.addColorStop(1, "rgba(35, 45, 64, 0)");
     ctx.fillStyle = pg;
     ctx.fillRect(px - pr, py - pr, pr * 2, pr * 2);
@@ -4426,7 +4426,7 @@ function createLaneOverlayTexture(asphaltImg) {
     const x = rand() * size;
     const y = rand() * size;
     const w = 18 + rand() * 110;
-    ctx.strokeStyle = rand() > 0.5 ? "rgba(190, 207, 230, 0.045)" : "rgba(13, 23, 42, 0.07)";
+    ctx.strokeStyle = rand() > 0.5 ? "rgba(130, 157, 192, 0.025)" : "rgba(5, 12, 24, 0.11)";
     ctx.lineWidth = 2 + rand() * 5;
     ctx.beginPath();
     ctx.moveTo(x, y);
@@ -4441,7 +4441,7 @@ function createLaneOverlayTexture(asphaltImg) {
     const gradL = ctx.createLinearGradient(lx - 150, 0, lx + 150, 0);
     gradL.addColorStop(0, "rgba(12, 20, 36, 0)");
     gradL.addColorStop(0.28, "rgba(18, 29, 48, 0.20)");
-    gradL.addColorStop(0.5, "rgba(195, 211, 235, 0.035)");
+    gradL.addColorStop(0.5, "rgba(120, 150, 190, 0.018)");
     gradL.addColorStop(0.72, "rgba(18, 29, 48, 0.20)");
     gradL.addColorStop(1, "rgba(12, 20, 36, 0)");
     ctx.fillStyle = gradL;
@@ -5474,7 +5474,7 @@ var HighwaySystem = class {
     normalMap.wrapT = THREE3.RepeatWrapping;
     normalMap.repeat.set(3, 2);
     this.roadMat.normalMap = normalMap;
-    this.roadMat.normalScale = new THREE3.Vector2(0.72, 0.72);
+    this.roadMat.normalScale = new THREE3.Vector2(0.28, 0.28);
     const shoulderTex = createShoulderTexture();
     this.shoulderMat = new THREE3.MeshStandardMaterial({
       map: shoulderTex,
