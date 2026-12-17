@@ -6625,18 +6625,18 @@ var HighwaySystem = class {
   createDetailedPineTree(seedVal) {
     const g = new THREE3.Group();
     const trunk = new THREE3.Mesh(this.trunkGeo, this.trunkMat);
-    trunk.position.y = 1.4;
-    trunk.scale.set(1, 1.3, 1);
+    trunk.position.y = 1.55;
+    trunk.scale.set(0.9, 1.45, 0.9);
     trunk.castShadow = false;
     trunk.receiveShadow = false;
     g.add(trunk);
     const mat = seedVal > 0.45 ? this.pineMidMat : this.pineDarkMat;
     const tiers = [
-      { geo: this.pineTier1Geo, y: 3.1, sx: 1.15, sy: 0.95, rot: 0 },
-      { geo: this.pineTier1Geo, y: 4.5, sx: 0.96, sy: 0.9, rot: 0.6 },
-      { geo: this.pineTier2Geo, y: 5.9, sx: 0.98, sy: 0.92, rot: 1.3 },
-      { geo: this.pineTier3Geo, y: 7.3, sx: 0.96, sy: 0.9, rot: 2.1 },
-      { geo: this.pineTier4Geo, y: 8.6, sx: 0.95, sy: 0.98, rot: 0.4 }
+      { geo: this.pineTier1Geo, y: 3.25, sx: 1.38, sy: 1.12, rot: 0.15 },
+      { geo: this.pineTier1Geo, y: 4.8, sx: 1.2, sy: 1.08, rot: 0.72 },
+      { geo: this.pineTier2Geo, y: 6.35, sx: 1.08, sy: 1.05, rot: 1.35 },
+      { geo: this.pineTier3Geo, y: 7.8, sx: 0.98, sy: 1.02, rot: 2.05 },
+      { geo: this.pineTier4Geo, y: 9.05, sx: 0.9, sy: 1.08, rot: 0.45 }
     ];
     for (const t of tiers) {
       const m = new THREE3.Mesh(t.geo, mat);
@@ -6650,30 +6650,30 @@ var HighwaySystem = class {
     return g;
   }
   /**
-   * Lush stylized painted European broadleaf tree with multi-cluster ruffled canopy.
-   * Disables real-time shadows for low mobile GPU memory & high frame rate.
+   * Bold layered anime broadleaf tree with large painted foliage silhouettes.
    */
   createBroadleafTree(colorIdx) {
     const g = new THREE3.Group();
     const trunk = new THREE3.Mesh(this.trunkGeo, this.trunkMat);
     trunk.position.y = 1.65;
-    trunk.scale.set(1.15, 1.35, 1.15);
+    trunk.scale.set(1.05, 1.4, 1.05);
     trunk.castShadow = false;
     trunk.receiveShadow = false;
     g.add(trunk);
     const mainMat = this.broadleafMats[colorIdx % this.broadleafMats.length];
     const litMat = this.broadleafMats[(colorIdx + 1) % this.broadleafMats.length];
     const clusters = [
-      { x: 0, y: 4.35, z: 0, s: 1.35, m: mainMat },
-      { x: 1.15, y: 3.75, z: 0.55, s: 0.96, m: litMat },
-      { x: -1.1, y: 3.85, z: -0.45, s: 1.02, m: mainMat },
-      { x: 0.35, y: 5.25, z: -0.35, s: 0.92, m: litMat },
-      { x: -0.45, y: 3.55, z: 1.05, s: 0.88, m: mainMat }
+      { x: 0, y: 4.45, z: 0, sx: 1.65, sy: 1.3, sz: 1.55, m: mainMat },
+      { x: 1.15, y: 4.05, z: 0.45, sx: 1.15, sy: 1.02, sz: 1.12, m: litMat },
+      { x: -1.2, y: 4.0, z: -0.5, sx: 1.18, sy: 1.08, sz: 1.12, m: mainMat },
+      { x: 0.35, y: 5.55, z: -0.35, sx: 1.12, sy: 1.05, sz: 1.08, m: litMat },
+      { x: -0.5, y: 3.8, z: 1.05, sx: 1.05, sy: 0.95, sz: 1.02, m: mainMat },
+      { x: 0.95, y: 5.05, z: 0.8, sx: 0.82, sy: 0.78, sz: 0.82, m: litMat }
     ];
     for (const c of clusters) {
       const puff = new THREE3.Mesh(this.leafClusterGeo, c.m);
       puff.position.set(c.x, c.y, c.z);
-      puff.scale.setScalar(c.s);
+      puff.scale.set(c.sx, c.sy, c.sz);
       puff.castShadow = false;
       puff.receiveShadow = false;
       g.add(puff);
